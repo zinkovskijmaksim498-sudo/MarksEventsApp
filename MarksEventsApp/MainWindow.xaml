@@ -1,0 +1,43 @@
+<Window x:Class="MarksEventsApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:MarksEventsApp"
+        Title="Лабораторна робота №6: Події та сповіщення" WindowStartupLocation="CenterScreen" Width="950" Height="600">
+    <Window.DataContext>
+        <local:MainViewModel />
+    </Window.DataContext>
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Left" Background="#F8F9FA" Width="320" Margin="0,0,10,0">
+            <TextBlock Text="Новий студент" />
+            <TextBox Text="{Binding Name}" />
+            <Button Content="Додати студента" Command="{Binding AddStudentCommand}" />
+            <ListBox ItemsSource="{Binding Students}" SelectedItem="{Binding Selected}"
+                     DisplayMemberPath="Description" Height="180" Margin="0,4" />
+            <TextBlock Text="Оцінка (1–5)" />
+            <TextBox Text="{Binding Mark}" />
+            <Button Content="Поставити оцінку" Command="{Binding AddMarkCommand}" />
+            <Button Content="Вилучити останню оцінку" Command="{Binding RemoveMarkCommand}" />
+            <CheckBox Content="Деканат підписаний" IsChecked="{Binding DeanEnabled}" />
+            <CheckBox Content="Журнал підписаний" IsChecked="{Binding LoggerEnabled}" />
+        </StackPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="Попередження деканату" />
+            <ListBox Grid.Row="1" ItemsSource="{Binding Warnings}" Margin="0,0,0,8" />
+            <TextBlock Grid.Row="2" Text="Журнал" />
+            <DataGrid Grid.Row="3" ItemsSource="{Binding Log}" IsReadOnly="True" AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Час" Binding="{Binding Time, Mode=OneWay, StringFormat=HH:mm:ss}" Width="*" />
+                    <DataGridTextColumn Header="Id студента" Binding="{Binding StudentId, Mode=OneWay}" Width="*" />
+                    <DataGridTextColumn Header="Був бал" Binding="{Binding PreviousAverage, Mode=OneWay, StringFormat=0.00, TargetNullValue=—}" Width="*" />
+                    <DataGridTextColumn Header="Став бал" Binding="{Binding NewAverage, Mode=OneWay, StringFormat=0.00, TargetNullValue=—}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</Window>
